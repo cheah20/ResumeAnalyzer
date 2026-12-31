@@ -7,6 +7,41 @@ Group project for BAXI 3413 Natural Language Processing, UTeM, session 2026/2027
 
 ![Analyzer tab with a sample resume](docs/screenshot.png)
 
+## Try it yourself
+
+You need [Python 3.13](https://www.python.org/downloads/) (tick **Add Python to PATH**
+when installing) and an internet connection for the first run.
+
+**1. Download.** On this GitHub page, click **Code**, then **Download ZIP**, and unzip it.
+
+**2. Open PowerShell in the folder.** Open the unzipped folder that contains `app.py`,
+click the address bar, type `powershell` and press Enter.
+
+**3. Install.** This is only needed once and takes a few minutes.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+**4. Run.**
+
+```powershell
+.\.venv\Scripts\python app.py
+```
+
+Your browser opens the website. If it does not, go to <http://127.0.0.1:7860>.
+
+**5. Test it.**
+
+| Try this | You should see |
+|---|---|
+| Analyzer tab: click the first sample, then **Analyze** | A score of 82, one missing skill (Tableau) and Data Science as the first career field |
+| Analyzer tab: upload your own resume and paste any English job advertisement | Your score, skills and suggestions |
+| Chatbot tab: ask `how is the score calculated` | An answer and a **Go to the About tab** button |
+
+Press `Ctrl+C` in PowerShell to stop. Problems? See [Common problems](#7-common-problems).
+
 ## Overview
 
 - **Match score** from 0 to 100, with matched, missing and extra skills
