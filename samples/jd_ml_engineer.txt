@@ -1,0 +1,15 @@
+Junior Machine Learning Engineer
+
+You will train, test and deploy machine learning models for text and image data.
+
+Requirements:
+- Python programming
+- Machine learning and deep learning
+- TensorFlow or PyTorch
+- Scikit-learn, Pandas and NumPy
+- Natural language processing
+- Git
+
+Nice to have:
+- Docker
+- AWS

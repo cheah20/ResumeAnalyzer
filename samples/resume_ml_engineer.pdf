@@ -1,0 +1,71 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 962 >>
+stream
+BT
+50 790 Td
+16 TL
+/F2 14 Tf
+(Priya Nair \(made-up sample\)) Tj T*
+/F1 11 Tf
+(priya.sample@example.com | +60 12-000 0003 | Penang) Tj T*
+/F2 11 Tf
+(Summary) Tj T*
+/F1 11 Tf
+(Artificial intelligence student focused on machine learning and text data.) Tj T*
+/F2 11 Tf
+(Education) Tj T*
+/F1 11 Tf
+(Bachelor of Artificial Intelligence, Sample University, 2023 - 2027) Tj T*
+/F2 11 Tf
+(Skills) Tj T*
+/F1 11 Tf
+(Python, Scikit-learn, TensorFlow, Pandas, NumPy) Tj T*
+/F1 11 Tf
+(Machine learning, deep learning, natural language processing) Tj T*
+/F1 11 Tf
+(Git, Docker, SQL) Tj T*
+/F2 11 Tf
+(Experience) Tj T*
+/F1 11 Tf
+(AI Intern, Contoh Labs, 2026) Tj T*
+/F1 11 Tf
+(- Trained and tested machine learning models for text classification on 8000 records.) Tj T*
+/F1 11 Tf
+(- Prepared image data and trained deep learning models with TensorFlow.) Tj T*
+/F2 11 Tf
+(Projects) Tj T*
+/F1 11 Tf
+(Spam message detection using NLTK and scikit-learn with 95% accuracy.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001264 00000 n 
+0000001334 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1409
+%%EOF

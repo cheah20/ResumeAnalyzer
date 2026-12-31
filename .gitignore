@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+
+# Only the README is kept; other notes stay on our own computers
+*.md
+!README.md

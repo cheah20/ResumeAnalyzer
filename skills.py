@@ -1,0 +1,116 @@
+"""Skill dictionary used by the analyzer.
+
+Each key is the skill name shown on the website. Each value lists the ways the
+skill may be written in a resume or job description (all lowercase).
+To add a skill, add one line here. No other file needs to change.
+"""
+
+SKILLS = {
+    # Programming languages
+    "Python": ["python"],
+    "Java": ["java"],
+    "JavaScript": ["javascript", "java script"],
+    "TypeScript": ["typescript"],
+    "C++": ["c++", "c/c++"],
+    "C#": ["c#", "c sharp"],
+    "C": ["c programming", "c language", "c/c++"],
+    "PHP": ["php"],
+    "R": ["r programming", "r language", "rstudio"],
+    "Go": ["golang"],
+    "Kotlin": ["kotlin"],
+    "Swift": ["swiftui", "swift programming"],
+    "Dart": ["dart"],
+    "MATLAB": ["matlab"],
+    "SQL": ["sql", "structured query language"],
+
+    # Web and mobile
+    "HTML": ["html", "html5"],
+    "CSS": ["css", "css3"],
+    "React": ["react", "reactjs", "react.js"],
+    "Angular": ["angular", "angularjs"],
+    "Vue.js": ["vue", "vuejs", "vue.js"],
+    "Node.js": ["node.js", "nodejs", "node js"],
+    "Express.js": ["express.js", "expressjs"],
+    "Django": ["django"],
+    "Flask": ["flask"],
+    "Laravel": ["laravel"],
+    "Spring Boot": ["spring boot", "springboot"],
+    ".NET": [".net", "asp.net", "dotnet"],
+    "Bootstrap": ["bootstrap"],
+    "Tailwind CSS": ["tailwind", "tailwind css"],
+    "REST API": ["rest api", "rest apis", "restful", "restful api"],
+    "Flutter": ["flutter"],
+    "Android Development": ["android development", "android studio"],
+    "iOS Development": ["ios development", "xcode"],
+    "WordPress": ["wordpress"],
+
+    # Databases
+    "MySQL": ["mysql"],
+    "PostgreSQL": ["postgresql", "postgres"],
+    "MongoDB": ["mongodb", "mongo db"],
+    "Oracle Database": ["oracle database", "oracle db", "pl/sql"],
+    "Firebase": ["firebase"],
+    "Database Design": ["database design", "data modelling", "data modeling"],
+
+    # Data, AI and NLP
+    "Machine Learning": ["machine learning", "ml"],
+    "Deep Learning": ["deep learning"],
+    "Artificial Intelligence": ["artificial intelligence", "ai"],
+    "Natural Language Processing": ["natural language processing", "nlp"],
+    "Computer Vision": ["computer vision", "image processing"],
+    "Data Analysis": ["data analysis", "data analytics", "analysing data", "analyzing data"],
+    "Data Visualization": ["data visualization", "data visualisation", "dashboard", "dashboards"],
+    "Statistics": ["statistics", "statistical analysis"],
+    "Data Cleaning": ["data cleaning", "data preprocessing", "data wrangling"],
+    "TensorFlow": ["tensorflow"],
+    "PyTorch": ["pytorch"],
+    "Keras": ["keras"],
+    "Scikit-learn": ["scikit-learn", "scikit learn", "sklearn"],
+    "Pandas": ["pandas"],
+    "NumPy": ["numpy"],
+    "NLTK": ["nltk"],
+    "spaCy": ["spacy"],
+    "Power BI": ["power bi", "powerbi"],
+    "Tableau": ["tableau"],
+    "Excel": ["excel", "microsoft excel", "ms excel"],
+    "Big Data": ["big data", "hadoop"],
+    "Apache Spark": ["apache spark", "pyspark"],
+
+    # Cloud, tools and security
+    "AWS": ["aws", "amazon web services"],
+    "Microsoft Azure": ["azure"],
+    "Google Cloud": ["google cloud", "gcp"],
+    "Docker": ["docker"],
+    "Kubernetes": ["kubernetes"],
+    "Git": ["git", "github", "gitlab"],
+    "Linux": ["linux", "ubuntu"],
+    "CI/CD": ["ci/cd", "continuous integration", "jenkins"],
+    "Software Testing": ["software testing", "unit testing", "unit tests", "selenium"],
+    "Agile": ["agile", "scrum"],
+    "Cybersecurity": ["cybersecurity", "cyber security", "network security"],
+    "Networking": ["computer networking", "tcp/ip", "ccna"],
+    "UI/UX Design": ["ui/ux", "ui design", "ux design", "user experience"],
+    "Figma": ["figma"],
+
+    # Business and office
+    "Microsoft Office": ["microsoft office", "ms office"],
+    "PowerPoint": ["powerpoint"],
+    "Project Management": ["project management"],
+    "Digital Marketing": ["digital marketing"],
+    "Social Media Marketing": ["social media marketing", "social media"],
+    "SEO": ["seo", "search engine optimization", "search engine optimisation"],
+    "Content Writing": ["content writing", "copywriting", "content creation"],
+    "Graphic Design": ["graphic design", "photoshop", "canva"],
+    "Customer Service": ["customer service", "customer support"],
+    "Sales": ["sales"],
+    "Accounting": ["accounting", "bookkeeping"],
+    "Market Research": ["market research"],
+
+    # Soft skills
+    "Communication": ["communication", "communicate", "communicating"],
+    "Teamwork": ["teamwork", "team player", "collaboration", "collaborate"],
+    "Leadership": ["leadership", "team lead"],
+    "Problem Solving": ["problem solving", "problem-solving", "troubleshooting"],
+    "Time Management": ["time management"],
+    "Critical Thinking": ["critical thinking", "analytical thinking", "analytical skills"],
+}

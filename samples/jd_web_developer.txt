@@ -1,0 +1,15 @@
+Junior Web Developer
+
+Join our product team to build and maintain web applications for our customers.
+
+Requirements:
+- HTML, CSS and JavaScript
+- React for front-end development
+- Node.js and REST API development
+- MySQL database
+- Version control with Git
+- Teamwork and problem solving
+
+Nice to have:
+- TypeScript
+- Docker
