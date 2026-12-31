@@ -7,40 +7,101 @@ Group project for BAXI 3413 Natural Language Processing, UTeM, session 2026/2027
 
 ![Analyzer tab with a sample resume](docs/screenshot.png)
 
-## Try it yourself
+## Try it yourself (step by step, Windows)
 
-You need [Python 3.13](https://www.python.org/downloads/) (tick **Add Python to PATH**
-when installing) and an internet connection for the first run.
+No programming experience is needed. Set aside about 15 minutes the first time.
 
-**1. Download.** On this GitHub page, click **Code**, then **Download ZIP**, and unzip it.
+### Step 1: Install Python (skip if you already have Python 3.13)
 
-**2. Open PowerShell in the folder.** Open the unzipped folder that contains `app.py`,
-click the address bar, type `powershell` and press Enter.
+1. Go to <https://www.python.org/downloads/> and download **Python 3.13**.
+2. Open the downloaded file.
+3. On the first screen, tick **Add python.exe to PATH**. This is important.
+4. Click **Install Now** and wait until it says the setup was successful.
 
-**3. Install.** This is only needed once and takes a few minutes.
+To check, open the Start menu, type `powershell`, press Enter, then type:
+
+```powershell
+python --version
+```
+
+You should see `Python 3.13` followed by another number.
+
+### Step 2: Download the project
+
+1. At the top of this GitHub page, click the green **Code** button.
+2. Click **Download ZIP**. The file is about 60 MB.
+3. Open your **Downloads** folder.
+4. Right-click `ResumeAnalyzer-main.zip`, click **Extract All**, then **Extract**.
+
+### Step 3: Open PowerShell in the project folder
+
+1. Open the extracted folder until you can see the file `app.py`.
+   (It may be a folder named `ResumeAnalyzer-main` inside another one with the same name.)
+2. Click once on the empty part of the address bar at the top of the window.
+3. Type `powershell` and press Enter.
+
+A blue or black window opens. Check you are in the right place by typing `dir`.
+You should see `app.py` and `requirements.txt` in the list.
+
+### Step 4: Create a space for the libraries
+
+Type this line and press Enter. It takes under a minute and shows no message when it works.
 
 ```powershell
 python -m venv .venv
+```
+
+### Step 5: Install the libraries
+
+Type this line and press Enter. It takes a few minutes. Wait until you can type again.
+
+```powershell
 .\.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-**4. Run.**
+Near the end you should see `Successfully installed`. A notice about a new version of
+pip can be ignored.
+
+### Step 6: Start the website
 
 ```powershell
 .\.venv\Scripts\python app.py
 ```
 
-Your browser opens the website. If it does not, go to <http://127.0.0.1:7860>.
+Wait for the line `Running on local URL: http://127.0.0.1:7860`. The first start can
+take a minute. Your browser opens by itself. If it does not, type that address into
+your browser. **Keep the PowerShell window open** while you use the website.
 
-**5. Test it.**
+### Step 7: Test with a sample
 
-| Try this | You should see |
-|---|---|
-| Analyzer tab: click the first sample, then **Analyze** | A score of 82, one missing skill (Tableau) and Data Science as the first career field |
-| Analyzer tab: upload your own resume and paste any English job advertisement | Your score, skills and suggestions |
-| Chatbot tab: ask `how is the score calculated` | An answer and a **Go to the About tab** button |
+1. Click the **Analyzer** tab.
+2. Under **Try a made-up sample**, click the first row. The resume and the job
+   description are filled in for you.
+3. Click **Analyze**.
 
-Press `Ctrl+C` in PowerShell to stop. Problems? See [Common problems](#7-common-problems).
+You should see a score of **82 / 100**, one missing skill (**Tableau**) and
+**Data Science** as the first career field.
+
+### Step 8: Test with your own resume
+
+1. In the resume box, click the **X** to remove the sample.
+2. Click the box and choose your resume (PDF or DOCX, not a photo or a scan).
+3. Delete the job description and paste any job advertisement written in English.
+4. Click **Analyze**.
+
+### Step 9: Test the chatbot
+
+1. Click the **Chatbot** tab.
+2. Type `how is the score calculated` and press Enter.
+3. Click **Go to the About tab**. The website moves to that tab.
+
+### Step 10: Stop, and run it again later
+
+To stop, click the PowerShell window and press `Ctrl+C`.
+
+Next time, only do Step 3 and Step 6.
+
+Something went wrong? See [Common problems](#7-common-problems).
 
 ## Overview
 
