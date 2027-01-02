@@ -1,7 +1,4 @@
-"""Test the Resume Analyzer on the sample files and print the results.
-
-Run with:  python evaluate.py
-"""
+"""Score the samples and run the tests. Run with: python evaluate.py"""
 
 from pathlib import Path
 
@@ -21,13 +18,7 @@ RESUMES = {
 }
 JOBS = ["data_analyst", "web_developer", "ml_engineer"]
 
-# TODO: read the resumes yourselves and rank them for each job, best first,
-# BEFORE looking at the system ranking. Example:
-# "data_analyst": ["data_analyst", "ml_engineer", ...],
-HAND_RANKING = {}
-
-# New wordings that are NOT in chatbot.py: (message, FAQ tab that is expected).
-# None means the chatbot should say it is not sure.
+# wordings not in chatbot.py -> expected tab, None = not sure
 CHAT_TESTS = [
     ("what is this website for", "home"),
     ("how can I use this analyzer", "analyzer"),
@@ -46,7 +37,7 @@ CHAT_TESTS = [
 
 
 def rank_table():
-    """Score every resume against every job and compare with the hand ranking."""
+    """Rank every sample resume for each job."""
     texts = {name: extract_text(SAMPLES / file) for name, file in RESUMES.items()}
     for job in JOBS:
         jd = (SAMPLES / f"jd_{job}.txt").read_text(encoding="utf-8")
@@ -59,22 +50,15 @@ def rank_table():
             r = results[name]
             print(f"  {position:<5}{name:<16}{r['score']:>6}{r['skill_score']:>7}{r['text_score']:>6}")
 
-        hand = HAND_RANKING.get(job)
-        if hand:
-            same = sum(a == b for a, b in zip(hand, ranking))
-            print(f"  Same position as our hand ranking: {same} of {len(ranking)}")
-        else:
-            print("  (No hand ranking yet. See HAND_RANKING in evaluate.py.)")
-
 
 def check(description, passed):
-    """Print one test result and return True if it passed."""
+    """Print PASS or FAIL."""
     print(f"  {'PASS' if passed else 'FAIL'}  {description}")
     return passed
 
 
 def basic_tests():
-    """Run the test cases from the project plan."""
+    """Files, scores and model checks."""
     jd = (SAMPLES / "jd_data_analyst.txt").read_text(encoding="utf-8")
     web_jd = (SAMPLES / "jd_web_developer.txt").read_text(encoding="utf-8")
     pdf = extract_text(SAMPLES / "resume_data_analyst.pdf")
@@ -98,7 +82,7 @@ def basic_tests():
 
 
 def chatbot_tests():
-    """Ask the chatbot new wordings and check which tab it suggests."""
+    """New wordings, checked by the tab they open."""
     print("\nChatbot tests")
     return [check(f"{message!r} -> {reply(message)[1]}", reply(message)[1] == tab) for message, tab in CHAT_TESTS]
 

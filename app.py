@@ -1,7 +1,4 @@
-"""Resume Analyzer website, built with Gradio.
-
-Run with:  python app.py
-"""
+"""Resume Analyzer website. Run with: python app.py"""
 
 from pathlib import Path
 
@@ -80,11 +77,7 @@ temporary copy of each upload and deletes it automatically.
 
 
 def run_analysis(file_path, job_description):
-    """Handle the Analyze button.
-
-    Returns the summary text, the skill table and the suggestion text.
-    Shows a popup message if the input cannot be used.
-    """
+    """Analyze button: summary, skill table and tips."""
     if not file_path:
         raise gr.Error("Please upload your resume first.")
     if not job_description or not job_description.strip():
@@ -105,7 +98,6 @@ def run_analysis(file_path, job_description):
 
 
 def _summary(result):
-    """Markdown for the score and the list of skills."""
     lines = [f"## Score: {result['score']} / 100 ({result['label']})"]
     if result["skill_score"] is not None:
         lines.append(f"Skill match: {result['skill_score']}% (70% of the score)")
@@ -120,7 +112,6 @@ def _summary(result):
 
 
 def _skill_table(result):
-    """Rows of the skill table: matched first, then missing, then extra."""
     rows = []
     groups = [("Matched", result["matched"]), ("Missing", result["missing"]), ("Extra", result["extra"])]
     for status, skills in groups:
@@ -137,7 +128,6 @@ def _skill_table(result):
 
 
 def _advice(result):
-    """Markdown list of suggestions and resume checks."""
     text = "### Suggestions\n" + "\n".join(f"- {tip}" for tip in result["suggestions"])
     if result["checks"]:
         text += "\n\n### Resume checks\n" + "\n".join(f"- {tip}" for tip in result["checks"])
@@ -145,7 +135,7 @@ def _advice(result):
 
 
 def chat(message, history):
-    """Add the question and answer to the chat, and set up the "Go to" button."""
+    """Answer in the chat and show the go-to button."""
     history = history or []
     if not message or not message.strip():
         return history, "", None, gr.Button(visible=False)
@@ -163,13 +153,13 @@ def chat(message, history):
 
 
 def go_to_tab(tab_id):
-    """Switch to the tab suggested by the chatbot."""
+    """Open the tab the chatbot suggested."""
     return gr.Tabs(selected=tab_id or "home")
 
 
 def build_app():
-    """Create the four tabs and connect the buttons."""
-    # delete_cache removes uploaded files older than one hour, checked hourly.
+    """Build the four tabs."""
+    # uploads are deleted after 1 hour (3600s)
     with gr.Blocks(title="Resume Analyzer", analytics_enabled=False, delete_cache=(3600, 3600)) as demo:
         gr.Markdown("# Resume Analyzer")
 

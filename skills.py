@@ -1,12 +1,7 @@
-"""Skill dictionary used by the analyzer.
-
-Each key is the skill name shown on the website. Each value lists the ways the
-skill may be written in a resume or job description (all lowercase).
-To add a skill, add one line here. No other file needs to change.
-"""
+"""Skill names and the ways people write them, all lowercase."""
 
 SKILLS = {
-    # Programming languages
+    # languages
     "Python": ["python"],
     "Java": ["java"],
     "JavaScript": ["javascript", "java script"],
@@ -23,7 +18,7 @@ SKILLS = {
     "MATLAB": ["matlab"],
     "SQL": ["sql", "structured query language"],
 
-    # Web and mobile
+    # web and mobile
     "HTML": ["html", "html5"],
     "CSS": ["css", "css3"],
     "React": ["react", "reactjs", "react.js"],
@@ -44,7 +39,7 @@ SKILLS = {
     "iOS Development": ["ios development", "xcode"],
     "WordPress": ["wordpress"],
 
-    # Databases
+    # databases
     "MySQL": ["mysql"],
     "PostgreSQL": ["postgresql", "postgres"],
     "MongoDB": ["mongodb", "mongo db"],
@@ -52,7 +47,7 @@ SKILLS = {
     "Firebase": ["firebase"],
     "Database Design": ["database design", "data modelling", "data modeling"],
 
-    # Data, AI and NLP
+    # data and nlp
     "Machine Learning": ["machine learning", "ml"],
     "Deep Learning": ["deep learning"],
     "Artificial Intelligence": ["artificial intelligence", "ai"],
@@ -76,7 +71,7 @@ SKILLS = {
     "Big Data": ["big data", "hadoop"],
     "Apache Spark": ["apache spark", "pyspark"],
 
-    # Cloud, tools and security
+    # cloud and tools
     "AWS": ["aws", "amazon web services"],
     "Microsoft Azure": ["azure"],
     "Google Cloud": ["google cloud", "gcp"],
@@ -92,7 +87,7 @@ SKILLS = {
     "UI/UX Design": ["ui/ux", "ui design", "ux design", "user experience"],
     "Figma": ["figma"],
 
-    # Business and office
+    # business
     "Microsoft Office": ["microsoft office", "ms office"],
     "PowerPoint": ["powerpoint"],
     "Project Management": ["project management"],
@@ -106,7 +101,7 @@ SKILLS = {
     "Accounting": ["accounting", "bookkeeping"],
     "Market Research": ["market research"],
 
-    # Soft skills
+    # soft skills
     "Communication": ["communication", "communicate", "communicating"],
     "Teamwork": ["teamwork", "team player", "collaboration", "collaborate"],
     "Leadership": ["leadership", "team lead"],

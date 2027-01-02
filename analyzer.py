@@ -1,12 +1,4 @@
-"""The NLP part of the Resume Analyzer.
-
-Pipeline:
-    1. Find skills in the raw text with the skill dictionary (skills.py).
-    2. Preprocess both texts: lowercase, remove emails and links, tokenize,
-       remove stopwords, lemmatize.
-    3. Compare the two texts with TF-IDF and cosine similarity.
-    4. Score = 70% skill match + 30% text similarity.
-"""
+"""Skill matching and TF-IDF scoring for a resume against a job ad."""
 
 import re
 
@@ -19,15 +11,15 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from skills import SKILLS
 
-# Weights of the final score. These are our own design choice, not trained.
+# we picked 70/30 ourselves, not trained
 SKILL_WEIGHT = 0.7
 TEXT_WEIGHT = 0.3
 
-# A required skill counts twice as much as a nice-to-have skill.
+# required skills count double
 REQUIRED_POINTS = 2
 NICE_POINTS = 1
 
-# Words that mark a skill as optional, or that start a required section again.
+# headings that switch between nice-to-have and required
 NICE_MARKERS = re.compile(
     r"nice[\s-]to[\s-]have|good[\s-]to[\s-]have|preferred|bonus|\ba plus\b|advantage|optional",
     re.IGNORECASE,
@@ -39,7 +31,6 @@ REQUIRED_MARKERS = re.compile(
 
 
 def _load_nltk_data():
-    """Download the NLTK data on the first run (needs internet once)."""
     resources = {
         "punkt_tab": "tokenizers/punkt_tab",
         "stopwords": "corpora/stopwords",
@@ -66,29 +57,24 @@ LEMMATIZER = WordNetLemmatizer()
 
 
 def preprocess(text):
-    """Clean a text for TF-IDF and return it as one string of words."""
+    """Clean text into plain words for TF-IDF."""
     text = text.lower()
-    text = re.sub(r"\S+@\S+", " ", text)  # emails
-    text = re.sub(r"(https?://|www\.)\S+", " ", text)  # links
-    text = re.sub(r"[/|\-_]", " ", text)  # "python/java" -> two words
+    text = re.sub(r"\S+@\S+", " ", text)  # drop emails
+    text = re.sub(r"(https?://|www\.)\S+", " ", text)  # and links
+    text = re.sub(r"[/|\-_]", " ", text)  # so python/java is two words
     tokens = word_tokenize(text)
     words = [t for t in tokens if t.isalpha() and t not in STOPWORDS]
     return " ".join(LEMMATIZER.lemmatize(w) for w in words)
 
 
 def _skill_pattern(skill, aliases):
-    """Build one regular expression that finds any spelling of a skill.
-
-    The checks before and after stop partial matches, so "java" is not found
-    inside "javascript" and "sql" is not found inside "mysql".
-    """
     options = []
     for alias in sorted(aliases, key=len, reverse=True):
         words = [re.escape(word) for word in alias.split()]
         options.append(r"[\s\-]+".join(words))
     pattern = r"(?<![\w+#])(?:" + "|".join(options) + r")(?![\w+#])"
     if skill == "Excel":
-        pattern += r"(?!\s+(?:at|in)\b)"  # "excel at teamwork" is not Excel
+        pattern += r"(?!\s+(?:at|in)\b)"  # skip "excel at teamwork"
     return re.compile(pattern, re.IGNORECASE)
 
 
@@ -96,10 +82,7 @@ SKILL_PATTERNS = {skill: _skill_pattern(skill, aliases) for skill, aliases in SK
 
 
 def extract_skills(text):
-    """Find known skills in a raw text.
-
-    Returns a dict: skill name -> the first line where it was found.
-    """
+    """Map each skill found to the first line that mentions it."""
     found = {}
     for line in text.splitlines():
         for skill, pattern in SKILL_PATTERNS.items():
@@ -109,12 +92,7 @@ def extract_skills(text):
 
 
 def split_job_skills(jd):
-    """Split the skills of a job description into (required, nice_to_have) sets.
-
-    A short heading such as "Nice to have:" changes the section for the lines
-    below it. A marker inside a sentence ("Docker is a plus") only changes that
-    one line. A skill found in both groups counts as required.
-    """
+    """Return (required, nice to have) skills from a job ad."""
     required, nice = set(), set()
     in_nice_section = False
     for line in jd.splitlines():
@@ -134,19 +112,19 @@ def split_job_skills(jd):
 
 
 def similarity(text_a, text_b):
-    """Return the TF-IDF cosine similarity of two texts, from 0.0 to 1.0."""
+    """TF-IDF cosine similarity, 0.0 to 1.0."""
     documents = [preprocess(text_a), preprocess(text_b)]
     if not all(documents):
         return 0.0
     try:
         matrix = TfidfVectorizer().fit_transform(documents)
-    except ValueError:  # no usable words, for example only single letters
+    except ValueError:  # happens when only single letters are left
         return 0.0
     return min(float(cosine_similarity(matrix[0], matrix[1])[0][0]), 1.0)
 
 
 def score_label(score):
-    """Turn a score into a short description."""
+    """Strong, partial or weak match."""
     if score >= 70:
         return "Strong match"
     if score >= 45:
@@ -155,7 +133,7 @@ def score_label(score):
 
 
 def check_resume(text):
-    """Run simple checks on the resume and return a list of tips."""
+    """Basic tips like missing email or sections."""
     tips = []
     if not re.search(r"[\w.+-]+@[\w-]+\.\w+", text):
         tips.append("Add an email address.")
@@ -180,7 +158,6 @@ def check_resume(text):
 
 
 def _suggestions(missing_required, missing_nice, text_score, has_job_skills):
-    """Write short advice based on what is missing."""
     tips = []
     if not has_job_skills:
         tips.append(
@@ -203,19 +180,7 @@ def _suggestions(missing_required, missing_nice, text_score, has_job_skills):
 
 
 def analyze(resume, jd):
-    """Compare a resume with a job description.
-
-    Args:
-        resume: plain text of the resume.
-        jd: plain text of the job description.
-
-    Returns:
-        A dict. The main keys are "score" (0-100), "matched", "missing" and
-        "extra" (lists of skills). The other keys give detail for the website.
-
-    Raises:
-        ValueError: if one of the texts is empty.
-    """
+    """Score a resume against a job ad, 0 to 100."""
     if not resume or not resume.strip():
         raise ValueError("The resume text is empty.")
     if not jd or not jd.strip():

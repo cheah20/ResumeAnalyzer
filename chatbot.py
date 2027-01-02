@@ -1,11 +1,4 @@
-"""A retrieval chatbot that answers questions about this website.
-
-How it works:
-    1. Every FAQ has several example wordings.
-    2. The user's message and the wordings are turned into TF-IDF vectors.
-    3. The FAQ with the closest wording (cosine similarity) is chosen.
-    4. If nothing is close enough, the chatbot says it is not sure.
-"""
+"""FAQ chatbot: picks the closest question by TF-IDF cosine similarity."""
 
 import re
 
@@ -13,13 +6,12 @@ from nltk.tokenize import word_tokenize
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from analyzer import LEMMATIZER  # importing analyzer also loads the NLTK data
+from analyzer import LEMMATIZER  # also downloads nltk data
 
-# Below this similarity the chatbot does not answer.
+# below 0.35 we say not sure
 THRESHOLD = 0.35
 
-# Small words that carry no meaning for matching. Question words such as
-# "how" and "who" are kept, because they change what is being asked.
+# "how" and "who" stay out of this list, they change the question
 FILLER = {
     "a", "an", "the", "is", "are", "am", "be", "do", "does", "did", "i", "me",
     "my", "we", "you", "your", "it", "its", "this", "that", "to", "of", "in",
@@ -174,15 +166,14 @@ FAQS = [
 
 
 def _tokens(text):
-    """Lowercase, tokenize, drop filler words and lemmatize a short message."""
     words = word_tokenize(re.sub(r"[^a-z0-9\s]", " ", text.lower()))
-    # Lemmatize as a noun, then as a verb: "skills" -> "skill", "used" -> "use".
+    # noun then verb, so "used" becomes "use" too
     return [
         LEMMATIZER.lemmatize(LEMMATIZER.lemmatize(w), pos="v") for w in words if w not in FILLER
     ]
 
 
-# Build the TF-IDF vectors of all example wordings once, when the app starts.
+# built once at startup
 _VARIANTS = [(index, wording) for index, faq in enumerate(FAQS) for wording in faq["variants"]]
 _VECTORIZER = TfidfVectorizer(tokenizer=_tokens, lowercase=False, token_pattern=None, ngram_range=(1, 2))
 _MATRIX = _VECTORIZER.fit_transform([wording for _, wording in _VARIANTS])
@@ -190,26 +181,18 @@ _VOCABULARY = set(_VECTORIZER.vocabulary_)
 
 
 def reply(message):
-    """Answer a user message.
-
-    Args:
-        message: what the user typed.
-
-    Returns:
-        (answer, tab_id). tab_id is "home", "analyzer", "about" or "chatbot",
-        or None when the chatbot is not sure.
-    """
+    """Return (answer, tab id). Tab id is None when unsure."""
     message = (message or "").strip()
     if re.fullmatch(r"(hi|hello|hey|hai|good (morning|afternoon|evening))[\s!.]*", message.lower()):
         return "Hello! Ask me anything about Resume Analyzer.", None
 
     tokens = _tokens(message)
-    # At least one meaningful word must be known to the chatbot.
+    # nothing we recognise, give up early
     if not any(t in _VOCABULARY for t in tokens if t not in QUESTION_WORDS):
         return UNSURE, None
 
     scores = cosine_similarity(_VECTORIZER.transform([message]), _MATRIX)[0]
-    # TF-IDF ignores unknown words, so lower the score when there are many.
+    # tfidf ignores unknown words, so penalise them
     known_share = sum(t in _VOCABULARY for t in tokens) / len(tokens)
     best = scores.argmax()
     if scores[best] * known_share**0.5 < THRESHOLD:
